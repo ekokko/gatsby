@@ -6,6 +6,7 @@ import { Link } from "gatsby";
 import { StaticQuery, graphql } from "gatsby";
 import { HelmetDatoCms } from "gatsby-source-datocms";
 
+import Html from "./Html";
 import "../styles/index.sass";
 
 const TemplateWrapper = ({ children }) => {
@@ -54,12 +55,9 @@ const TemplateWrapper = ({ children }) => {
               <h6 className="sidebar__title">
                 <Link to="/">{data.datoCmsSite.globalSeo.siteName}</Link>
               </h6>
-              <div
+              <Html
                 className="sidebar__intro"
-                dangerouslySetInnerHTML={{
-                  __html:
-                    data.datoCmsHome.introTextNode.childMarkdownRemark.html
-                }}
+                html={data.datoCmsHome.introTextNode.childMarkdownRemark.html}
               />
               <ul className="sidebar__menu">
                 <li>
