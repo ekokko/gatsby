@@ -4,6 +4,8 @@ node_modules
 .cache/
 # Build directory
 public/
+# Test coverage
+coverage/
 .DS_Store
 yarn-error.log
 .env
