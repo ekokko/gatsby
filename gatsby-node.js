@@ -1,31 +1,36 @@
 const path = require(`path`)
 const { createFilePath } = require(`gatsby-source-filesystem`)
 
-exports.createPages = ({ graphql, actions }) => {
+exports.createPages = async ({ graphql, actions, reporter }) => {
   const { createPage } = actions
 
-  return new Promise((resolve, reject) => {
-    graphql(`
-      {
-        allDatoCmsWork {
-          edges {
-            node {
-              slug
-            }
+  const result = await graphql(`
+    {
+      allDatoCmsWork {
+        edges {
+          node {
+            slug
           }
         }
       }
-    `).then(result => {
-      result.data.allDatoCmsWork.edges.map(({ node: work }) => {
-        createPage({
-          path: `works/${work.slug}`,
-          component: path.resolve(`./src/templates/work.js`),
-          context: {
-            slug: work.slug,
-          },
-        })
-      })
-      resolve()
+    }
+  `)
+
+  if (result.errors) {
+    reporter.panicOnBuild(
+      `There was an error loading works from DatoCMS`,
+      result.errors
+    )
+    return
+  }
+
+  result.data.allDatoCmsWork.edges.forEach(({ node: work }) => {
+    createPage({
+      path: `works/${work.slug}`,
+      component: path.resolve(`./src/templates/work.js`),
+      context: {
+        slug: work.slug,
+      },
     })
   })
 }
